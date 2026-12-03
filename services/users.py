@@ -6,6 +6,14 @@ import hashlib
 from werkzeug.security import check_password_hash, generate_password_hash
 from db import db
 
+COMMON_PASSWORDS = {
+    "password",
+    "password123",
+    "1234567890",
+    "salasana",
+    "salasana123",
+}
+
 def login(username, password):
     sql = 'SELECT password, id, name, role FROM users WHERE username=:username'
     result = db.session.execute(text(sql), {'username':username})
@@ -60,8 +68,12 @@ def validate_user(user_info):
         return 'Käyttäjänimessä tulee olla 3-20 merkkiä'
     if len(user_info['password1']) > 50:
         return 'Salasanan pitää olla alle 50 merkkiä'
-    if user_info['password1'] != user_info['password2']:
-        return 'Salasanat eroavat toisistaan'
+    #if len(user_info['password1']) < 8:
+    #    return 'Salasanan pitää olla vähintään 8 merkkiä'
+    #if user_info['password1'].lower() in COMMON_PASSWORDS:
+    #    return 'Salasana on liian yleinen'
+    #if user_info['password1'] != user_info['password2']:
+    #    return 'Salasanat eroavat toisistaan'
     if not user_info['password1'].strip():
         return 'Salasana ei voi olla tyhjä'
     if user_info['role'] not in ('1', '2'):

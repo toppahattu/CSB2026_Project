@@ -1,8 +1,13 @@
 from flask import render_template, request, redirect
+#from flask_limiter import Limiter
+#from flask_limiter.util import get_remote_address
 from app import app
 import services.users as users
 
+#limiter = Limiter(get_remote_address, app=app)
+
 @app.route('/login', methods=['GET', 'POST'])
+#@limiter.limit("5 per minute", methods=["POST"])
 def login():
     if request.method == 'GET':
         return render_template('login.html')
