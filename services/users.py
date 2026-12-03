@@ -2,6 +2,7 @@ import os
 from sqlalchemy import exc
 from sqlalchemy.sql import text
 from flask import abort, request, session
+import hashlib
 from werkzeug.security import check_password_hash, generate_password_hash
 from db import db
 
@@ -11,7 +12,8 @@ def login(username, password):
     user = result.fetchone()
     if not user:
         return False
-    if not check_password_hash(user[0], password):
+    if user[0] != hashlib.md5(password.encode()).hexdigest():
+    #if not check_password_hash(user[0], password):
         return False
     session['user_id'] = user[1]
     session['user_name'] = user[2]
@@ -25,7 +27,8 @@ def logout():
     del session['user_role']
 
 def register(name, username, password, role):
-    hash_value = generate_password_hash(password)
+    hash_value = hashlib.md5(password.encode()).hexdigest()
+    #hash_value = generate_password_hash(password)
     try:
         sql = '''INSERT INTO users (name, username, password, role)
                  VALUES (:name, :username, :password, :role)'''
