@@ -35,7 +35,7 @@ def show_courses():
 
 @app.route('/edit/<int:course_id>', methods=['GET', 'POST'])
 def edit_course(course_id):
-    users.require_role(2)
+    #users.require_role(2) <-- FIX: uncomment this line
     if request.method == 'GET':
         course_info = courses.get_course_info(course_id)
         course_layouts = courses.get_course_layouts(course_id)
