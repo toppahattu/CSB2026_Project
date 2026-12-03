@@ -1,0 +1,88 @@
+form {
+    width: fit-content;
+}
+
+.navbar-brand {
+    background-color: lightblue;
+}
+
+#navbarToggler span{
+    float: right;
+}
+
+.layoutcontainer {
+    padding: 0.5em;
+    border: 1px solid gray;
+}
+
+.editcontainer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+    padding-right: 0.5em;
+    border: 1px solid gray;
+}
+
+#reviews {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+.review-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.review-box{
+    width: 600px;
+    padding: 20px;
+    margin: 15px;
+}
+
+.box-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile{
+    display: flex;
+    align-items: center;
+    margin-right: 0.5em;
+}
+
+.user-name{
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name strong{
+    font-size: 1.1em;
+    white-space: nowrap;
+}
+
+.user-name span{
+    font-size: 0.8em;
+    color: grey;
+}
+
+.review-stars {
+    margin-right: 0.5em;
+    white-space: nowrap;
+}
+
+.review-stars .checked{
+    color: gold;
+}
+
+.review-text{
+    font-size: 0.9em;
+}

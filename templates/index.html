@@ -1,0 +1,86 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row">
+    <div class="col">
+        <h1>Golfkentät</h1>
+        <hr>
+    </div>
+</div>
+<div class="row">
+    <div class="col-3">
+        <h3>Parhaat kentät</h3>
+        <div class="list-group">
+            {% for rating in ratings %}
+            <a href="/course/{{ rating.id }}" class="list-group-item list-group-item-action">{{ rating.name }} {{ rating.stars }} tähteä</a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-9">
+        {% include 'map.html' %}
+    </div>
+</div>
+<div class="row">
+    <div class="col-6">
+        <h3>Etsi kenttiä</h3>
+        <form id="searchform" action="/" method="POST">
+            <fieldset>
+                <legend>Nimi ja sijainti</legend>
+                <div class="form-group">
+                    <label for="name">Nimi: 
+                        <input type="text" class="form-control" id="name" name="name" />
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="city">Kaupunki: 
+                        <input type="text" class="form-control" id="city" name="city" />
+                    </label>                    
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Harjoitusalueet ja palvelut</legend>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="range" name="services" value="range" />
+                    <label class="form-check-label" for="range">Range</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="green" name="services" value="green" />
+                    <label class="form-check-label" for="green">Harjoitusviheriö</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="short" name="services" value="short" />
+                    <label class="form-check-label" for="short">Lähipelialue</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="restaurant" name="services" value="restaurant" />
+                    <label class="form-check-label" for="restaurant">Ravintola</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="proshop" name="services" value="proshop" />
+                    <label class="form-check-label" for="proshop">Pro shop</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="sauna" name="services" value="sauna" />
+                    <label class="form-check-label" for="sauna">Sauna</label>
+                </div>
+            </fieldset>
+            <button type="submit" class="btn btn-primary">Etsi</button>
+        </form>
+    </div>
+    {% if results %}
+    <div class="col-6">
+        <h3>Hakutulokset</h3>
+        <div class="list-group">
+            {% for result in results %}
+            <a href="/course/{{ result.id }}" class="list-group-item list-group-item-action">{{ result.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    {% if no_results %}
+    <div class="col-6">
+        <h3>Hakutulokset</h3>
+        <p>Ei hakutuloksia</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
