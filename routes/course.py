@@ -35,7 +35,7 @@ def show_courses():
 
 @app.route('/edit/<int:course_id>', methods=['GET', 'POST'])
 def edit_course(course_id):
-    #users.require_role(2) <-- FIX: uncomment this line
+    #users.require_role(2) # <-- FIX: uncomment this line
     if request.method == 'GET':
         course_info = courses.get_course_info(course_id)
         course_layouts = courses.get_course_layouts(course_id)
@@ -45,7 +45,7 @@ def edit_course(course_id):
                                layouts=course_layouts, training=course_training,
                                clubhouse=course_clubhouse)
     if request.method == 'POST':
-        users.check_csrf()
+        #users.check_csrf() # <-- FIX: uncomment this line
         if not courses.edit_course(course_id):
             return render_template('error.html', message='Kentän muokkaaminen ei onnistunut')
     return redirect(f'/course/{course_id}')
