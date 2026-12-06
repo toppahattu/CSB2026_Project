@@ -15,8 +15,10 @@ COMMON_PASSWORDS = {
 }
 
 def login(username, password):
-    sql = 'SELECT password, id, name, role FROM users WHERE username=:username'
-    result = db.session.execute(text(sql), {'username':username})
+    sql = f"SELECT password, id, name, role FROM users WHERE username='{username}'"
+    result = db.session.execute(text(sql))
+    #sql = 'SELECT password, id, name, role FROM users WHERE username=:username'
+    #result = db.session.execute(text(sql), {'username':username})
     user = result.fetchone()
     if not user:
         return False
