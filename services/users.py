@@ -74,8 +74,8 @@ def validate_user(user_info):
     #    return 'Salasanan pitää olla vähintään 8 merkkiä'
     #if user_info['password1'].lower() in COMMON_PASSWORDS:
     #    return 'Salasana on liian yleinen'
-    #if user_info['password1'] != user_info['password2']:
-    #    return 'Salasanat eroavat toisistaan'
+    if user_info['password1'] != user_info['password2']:
+        return 'Salasanat eroavat toisistaan'
     if not user_info['password1'].strip():
         return 'Salasana ei voi olla tyhjä'
     if user_info['role'] not in ('1', '2'):
