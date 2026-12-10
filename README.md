@@ -46,7 +46,7 @@ Initialize the database:
 psql -f schema.sql
 ```
 
-Create a .env file in the project root with following variables replacing <myuser> with your username:
+Create a .env file in the project root with following variables replacing `myuser` with your username:
 
 ```
 DATABASE_URL=postgresql:///myuser?host=/home/myuser/pgsql/sock
